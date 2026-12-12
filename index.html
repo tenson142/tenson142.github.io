@@ -10,6 +10,8 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://tenson142.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://tenson142.github.io/?lang=zh">
+  <link rel="alternate" hreflang="en" href="https://tenson142.github.io/?lang=en">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..600&display=swap" rel="stylesheet">
@@ -78,7 +80,63 @@
       border-radius: 2px;
     }
     .btn:hover { background: #3d4a26; }
+    .nav-tools { display: flex; align-items: center; gap: 8px; }
+    .lang { position: relative; }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 7.4rem;
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+    }
+    .lang-btn:hover { border-color: var(--olive); color: var(--olive); }
+    .lang-chevron { width: 10px; height: 10px; flex: none; }
+    .lang-btn[aria-expanded="true"] .lang-chevron { transform: rotate(180deg); }
+    .lang-list {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 30;
+      min-width: 11.5rem;
+      max-height: min(70vh, 360px);
+      margin: 0;
+      padding: 6px;
+      list-style: none;
+      overflow: auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 40px rgba(23, 24, 20, 0.1);
+    }
+    .lang-list button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 40px;
+      padding: 0 10px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+    }
+    .lang-list button:hover { background: var(--bg); }
+    .lang-list button[aria-selected="true"] { color: var(--olive); }
+    .lang-code { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.08em; }
     .menu { display: none; }
+    html[lang="en"] .years article { grid-template-columns: 9rem 1fr; }
     .hero { padding: 48px 0 28px; }
     .hero-grid {
       display: grid;
@@ -234,24 +292,33 @@
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="#top">EASILER <small>易事尔</small></a>
-      <nav class="nav-links" aria-label="页面">
-        <a href="#series">系列</a>
-        <a href="#tools">工具</a>
-        <a href="#plant">工厂</a>
-        <a href="#certs">认证</a>
-        <a href="#years">历程</a>
-        <a class="btn" href="#series">看系列规格</a>
+      <nav class="nav-links" data-i18n-attr="aria-label:nav.page" aria-label="页面">
+        <a href="#series" data-i18n="nav.series">系列</a>
+        <a href="#tools" data-i18n="nav.tools">工具</a>
+        <a href="#plant" data-i18n="nav.plant">工厂</a>
+        <a href="#certs" data-i18n="nav.certs">认证</a>
+        <a href="#years" data-i18n="nav.years">历程</a>
+        <a class="btn" href="#series" data-i18n="nav.cta">看系列规格</a>
       </nav>
-      <details class="menu">
-        <summary aria-label="打开菜单">菜单</summary>
-        <div class="menu-panel">
-          <a href="#series">系列</a>
-          <a href="#tools">工具</a>
-          <a href="#plant">工厂</a>
-          <a href="#certs">认证</a>
-          <a href="#years">历程</a>
+      <div class="nav-tools">
+        <div class="lang" data-lang-root>
+          <button type="button" class="lang-btn" aria-haspopup="listbox" aria-expanded="false" data-i18n-attr="aria-label:lang.choose" aria-label="选择语言">
+            <span data-lang-current>中文</span>
+            <svg class="lang-chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 L5 7 L8.5 3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </button>
+          <ul class="lang-list" role="listbox" hidden></ul>
         </div>
-      </details>
+        <details class="menu">
+          <summary data-i18n="nav.menu" data-i18n-attr="aria-label:nav.menuOpen" aria-label="打开菜单">菜单</summary>
+          <div class="menu-panel">
+            <a href="#series" data-i18n="nav.series">系列</a>
+            <a href="#tools" data-i18n="nav.tools">工具</a>
+            <a href="#plant" data-i18n="nav.plant">工厂</a>
+            <a href="#certs" data-i18n="nav.certs">认证</a>
+            <a href="#years" data-i18n="nav.years">历程</a>
+          </div>
+        </details>
+      </div>
     </div>
   </header>
 
@@ -259,117 +326,117 @@
     <div class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="kicker">Yongkang · since 2020</p>
-          <h1>电动工具<br>锂电池组</h1>
-          <p class="lead">永康市易事尔工贸有限公司做 21V 牧田接口电池组。开发、设计、注塑、生产在一条线上。合作开模 3 个月出货，年产能 1.5GWh。</p>
+          <p class="kicker" data-i18n="hero.kicker">永康 · 2020 年起</p>
+          <h1><span data-i18n="hero.l1">电动工具</span><br><span data-i18n="hero.l2">锂电池组</span></h1>
+          <p class="lead" data-i18n="hero.lead">永康市易事尔工贸有限公司做 21V 牧田接口电池组。开发、设计、注塑、生产在一条线上。合作开模 3 个月出货，年产能 1.5GWh。</p>
           <div class="hero-actions">
-            <a class="btn" href="#series">看系列规格</a>
-            <a class="text-link" href="#plant">两处基地</a>
+            <a class="btn" href="#series" data-i18n="nav.cta">看系列规格</a>
+            <a class="text-link" href="#plant" data-i18n="hero.bases">两处基地</a>
           </div>
         </div>
         <div class="hero-photo">
-          <img src="img/lineup.jpg" alt="五款黑色配橄榄绿的 21V 锂电池组，不同角度" width="1600" height="791">
+          <img src="img/lineup.jpg" data-i18n-attr="alt:img.lineup" alt="五款黑色配橄榄绿的 21V 锂电池组，不同角度" width="1600" height="791">
         </div>
       </div>
       <div class="wrap">
         <div class="stats">
-          <div><b>1.5GWh</b><span>年产能</span></div>
-          <div><b>3 个月</b><span>合作开模到出货</span></div>
-          <div><b>80+</b><span>产品销售国家</span></div>
-          <div><b>2020</b><span>成立于浙江永康</span></div>
+          <div><b>1.5GWh</b><span data-i18n="stat.cap">年产能</span></div>
+          <div><b data-i18n="stat.months">3 个月</b><span data-i18n="stat.tool">合作开模到出货</span></div>
+          <div><b>80+</b><span data-i18n="stat.countries">产品销售国家</span></div>
+          <div><b>2020</b><span data-i18n="stat.founded">成立于浙江永康</span></div>
         </div>
       </div>
     </div>
 
     <section id="series">
       <div class="wrap">
-        <h2>系列规格</h2>
-        <p class="sub">尺寸来自产品画册，单位厘米。21V 为标称电压。12V、16.8V 两款画册未标外形尺寸。</p>
+        <h2 data-i18n="series.title">系列规格</h2>
+        <p class="sub" data-i18n="series.sub">尺寸来自产品画册，单位厘米。21V 为标称电压。12V、16.8V 两款画册未标外形尺寸。</p>
         <div class="split" style="margin-bottom: 36px;">
           <div class="frame cells">
-            <img src="img/cells.jpg" alt="打开上盖的 21V 电池组，可见十节电芯和保护板" width="1100" height="1087">
+            <img src="img/cells.jpg" data-i18n-attr="alt:img.cells" alt="打开上盖的 21V 电池组，可见十节电芯和保护板" width="1100" height="1087">
           </div>
           <div>
-            <h2 style="font-size: 1.8rem;">十节电芯，一块保护板</h2>
-            <p class="sub">外壳分 ABS、尼龙和尼龙包胶。灯款在侧面或正面留出电量灯。接口按牧田工具来做，节数从 5 节到 20 节。</p>
+            <h2 style="font-size: 1.8rem;" data-i18n="pack.title">十节电芯，一块保护板</h2>
+            <p class="sub" data-i18n="pack.body">外壳分 ABS、尼龙和尼龙包胶。灯款在侧面或正面留出电量灯。接口按牧田工具来做，节数从 5 节到 20 节。</p>
             <ul class="tools">
-              <li>源头工厂</li>
-              <li>支持定制</li>
-              <li>跨境供应</li>
-              <li>品质保证</li>
+              <li data-i18n="tag.factory">源头工厂</li>
+              <li data-i18n="tag.custom">支持定制</li>
+              <li data-i18n="tag.export">跨境供应</li>
+              <li data-i18n="tag.quality">品质保证</li>
             </ul>
           </div>
         </div>
         <div class="series">
           <article>
-            <h3>牧田普通款</h3>
-            <p class="en">Normal ABS Lighting Series</p>
+            <h3 data-i18n="s1.title">牧田普通款</h3>
+            <p class="en" data-i18n="s1.note">Normal ABS Lighting Series</p>
             <table>
-              <thead><tr><th>节数</th><th>材料</th><th>尺寸</th></tr></thead>
+              <thead><tr><th data-i18n="th.cells">节数</th><th data-i18n="th.material">材料</th><th data-i18n="th.size">尺寸</th></tr></thead>
               <tbody>
-                <tr><td>5 节</td><td>ABS</td><td>7.6 × 6.2 × 11.8 cm</td></tr>
-                <tr><td>10 节</td><td>ABS</td><td>7.6 × 7.8 × 12 cm</td></tr>
-                <tr><td>15 节</td><td>ABS</td><td>8.2 × 10.5 × 12 cm</td></tr>
+                <tr><td data-i18n="n.5">5 节</td><td>ABS</td><td>7.6 × 6.2 × 11.8 cm</td></tr>
+                <tr><td data-i18n="n.10">10 节</td><td>ABS</td><td>7.6 × 7.8 × 12 cm</td></tr>
+                <tr><td data-i18n="n.15">15 节</td><td>ABS</td><td>8.2 × 10.5 × 12 cm</td></tr>
               </tbody>
             </table>
           </article>
           <article>
-            <h3>牧田侧灯款</h3>
-            <p class="en">Normal ABS side-light series</p>
+            <h3 data-i18n="s2.title">牧田侧灯款</h3>
+            <p class="en" data-i18n="s2.note">Normal ABS side-light series</p>
             <table>
-              <thead><tr><th>节数</th><th>材料</th><th>尺寸</th></tr></thead>
+              <thead><tr><th data-i18n="th.cells">节数</th><th data-i18n="th.material">材料</th><th data-i18n="th.size">尺寸</th></tr></thead>
               <tbody>
-                <tr><td>5 节</td><td>ABS</td><td>7.6 × 6.2 × 11.9 cm</td></tr>
-                <tr><td>10 节</td><td>ABS</td><td>7.6 × 7.8 × 12 cm</td></tr>
-                <tr><td>15 节</td><td>ABS</td><td>8.2 × 10.5 × 12 cm</td></tr>
+                <tr><td data-i18n="n.5">5 节</td><td>ABS</td><td>7.6 × 6.2 × 11.9 cm</td></tr>
+                <tr><td data-i18n="n.10">10 节</td><td>ABS</td><td>7.6 × 7.8 × 12 cm</td></tr>
+                <tr><td data-i18n="n.15">15 节</td><td>ABS</td><td>8.2 × 10.5 × 12 cm</td></tr>
               </tbody>
             </table>
           </article>
           <article>
-            <h3>牧田尼龙普通款</h3>
-            <p class="en">Normal Nylon Series</p>
+            <h3 data-i18n="s3.title">牧田尼龙普通款</h3>
+            <p class="en" data-i18n="s3.note">Normal Nylon Series</p>
             <table>
-              <thead><tr><th>节数</th><th>材料</th><th>尺寸</th></tr></thead>
+              <thead><tr><th data-i18n="th.cells">节数</th><th data-i18n="th.material">材料</th><th data-i18n="th.size">尺寸</th></tr></thead>
               <tbody>
-                <tr><td>5 节</td><td>尼龙</td><td>8.1 × 6 × 11.7 cm</td></tr>
-                <tr><td>10 节</td><td>尼龙</td><td>8.2 × 7.8 × 11.8 cm</td></tr>
-                <tr><td>15 节</td><td>尼龙</td><td>8.2 × 9.8 × 11.8 cm</td></tr>
-                <tr><td>20 节</td><td>尼龙</td><td>8.2 × 11.7 × 11.8 cm</td></tr>
+                <tr><td data-i18n="n.5">5 节</td><td data-i18n="mat.nylon">尼龙</td><td>8.1 × 6 × 11.7 cm</td></tr>
+                <tr><td data-i18n="n.10">10 节</td><td data-i18n="mat.nylon">尼龙</td><td>8.2 × 7.8 × 11.8 cm</td></tr>
+                <tr><td data-i18n="n.15">15 节</td><td data-i18n="mat.nylon">尼龙</td><td>8.2 × 9.8 × 11.8 cm</td></tr>
+                <tr><td data-i18n="n.20">20 节</td><td data-i18n="mat.nylon">尼龙</td><td>8.2 × 11.7 × 11.8 cm</td></tr>
               </tbody>
             </table>
           </article>
           <article>
-            <h3>尼龙包胶侧灯款</h3>
-            <p class="en">Nylon with lighting series</p>
+            <h3 data-i18n="s4.title">尼龙包胶侧灯款</h3>
+            <p class="en" data-i18n="s4.note">Nylon with lighting series</p>
             <table>
-              <thead><tr><th>节数</th><th>材料</th><th>尺寸</th></tr></thead>
+              <thead><tr><th data-i18n="th.cells">节数</th><th data-i18n="th.material">材料</th><th data-i18n="th.size">尺寸</th></tr></thead>
               <tbody>
-                <tr><td>5 节</td><td>尼龙</td><td>8.6 × 5.8 × 13.8 cm</td></tr>
-                <tr><td>10 节</td><td>尼龙</td><td>8.6 × 8.1 × 13.5 cm</td></tr>
-                <tr><td>15 节</td><td>尼龙</td><td>8.8 × 10.3 × 16.7 cm</td></tr>
-                <tr><td>20 节</td><td>尼龙</td><td>8.6 × 12.6 × 13.4 cm</td></tr>
+                <tr><td data-i18n="n.5">5 节</td><td data-i18n="mat.nylon">尼龙</td><td>8.6 × 5.8 × 13.8 cm</td></tr>
+                <tr><td data-i18n="n.10">10 节</td><td data-i18n="mat.nylon">尼龙</td><td>8.6 × 8.1 × 13.5 cm</td></tr>
+                <tr><td data-i18n="n.15">15 节</td><td data-i18n="mat.nylon">尼龙</td><td>8.8 × 10.3 × 16.7 cm</td></tr>
+                <tr><td data-i18n="n.20">20 节</td><td data-i18n="mat.nylon">尼龙</td><td>8.6 × 12.6 × 13.4 cm</td></tr>
               </tbody>
             </table>
           </article>
           <article>
-            <h3>尼龙包胶灯显款</h3>
-            <p class="en">Nylon rubber-coating lighting series</p>
+            <h3 data-i18n="s5.title">尼龙包胶灯显款</h3>
+            <p class="en" data-i18n="s5.note">Nylon rubber-coating lighting series</p>
             <table>
-              <thead><tr><th>节数</th><th>材料</th><th>尺寸</th></tr></thead>
+              <thead><tr><th data-i18n="th.cells">节数</th><th data-i18n="th.material">材料</th><th data-i18n="th.size">尺寸</th></tr></thead>
               <tbody>
-                <tr><td>5 节</td><td>尼龙</td><td>8.2 × 5.3 × 12 cm</td></tr>
-                <tr><td>10 节</td><td>尼龙</td><td>8.2 × 7.1 × 12 cm</td></tr>
+                <tr><td data-i18n="n.5">5 节</td><td data-i18n="mat.nylon">尼龙</td><td>8.2 × 5.3 × 12 cm</td></tr>
+                <tr><td data-i18n="n.10">10 节</td><td data-i18n="mat.nylon">尼龙</td><td>8.2 × 7.1 × 12 cm</td></tr>
               </tbody>
             </table>
           </article>
           <article>
-            <h3>12V / 16.8V</h3>
-            <p class="en">3-cell and 4-cell ABS</p>
+            <h3 data-i18n="s6.title">12V / 16.8V</h3>
+            <p class="en" data-i18n="s6.note">3-cell and 4-cell ABS</p>
             <table>
-              <thead><tr><th>款式</th><th>节数</th><th>材料</th></tr></thead>
+              <thead><tr><th data-i18n="th.style">款式</th><th data-i18n="th.cells">节数</th><th data-i18n="th.material">材料</th></tr></thead>
               <tbody>
-                <tr><td>12V 牧田款</td><td>3 节</td><td>ABS</td></tr>
-                <tr><td>16.8V 牧田款</td><td>4 节</td><td>ABS</td></tr>
+                <tr><td data-i18n="s6.a">12V 牧田款</td><td data-i18n="n.3">3 节</td><td>ABS</td></tr>
+                <tr><td data-i18n="s6.b">16.8V 牧田款</td><td data-i18n="n.4">4 节</td><td>ABS</td></tr>
               </tbody>
             </table>
           </article>
@@ -380,31 +447,31 @@
     <section id="tools" class="band">
       <div class="wrap split">
         <div>
-          <h2>装上这些工具</h2>
-          <p class="sub">全尺寸电锯、绿篱机、割草机、暴风机、微耕机、清洗机、电剪刀、割草机、电钻、电扳手。</p>
+          <h2 data-i18n="tools.title">装上这些工具</h2>
+          <p class="sub" data-i18n="tools.body">全尺寸电锯、绿篱机、割草机、暴风机、微耕机、清洗机、电剪刀、割草机、电钻、电扳手。</p>
           <ul class="tools">
-            <li>电锯</li><li>绿篱机</li><li>割草机</li><li>暴风机</li><li>微耕机</li>
-            <li>清洗机</li><li>电剪刀</li><li>电钻</li><li>电扳手</li>
+            <li data-i18n="tool.saw">电锯</li><li data-i18n="tool.hedge">绿篱机</li><li data-i18n="tool.mower">割草机</li><li data-i18n="tool.blower">暴风机</li><li data-i18n="tool.tiller">微耕机</li>
+            <li data-i18n="tool.wash">清洗机</li><li data-i18n="tool.shear">电剪刀</li><li data-i18n="tool.drill">电钻</li><li data-i18n="tool.wrench">电扳手</li>
           </ul>
         </div>
         <div class="frame">
-          <img src="img/robots.jpg" alt="机械臂旁，透明外壳的电池组停在流水线上" width="1400" height="1228" style="height: 420px; object-fit: cover; object-position: center 30%;">
+          <img src="img/robots.jpg" data-i18n-attr="alt:img.robots" alt="机械臂旁，透明外壳的电池组停在流水线上" width="1400" height="1228" style="height: 420px; object-fit: cover; object-position: center 30%;">
         </div>
       </div>
     </section>
 
     <section id="plant">
       <div class="wrap">
-        <h2>永康和河南，两处基地</h2>
-        <p class="sub">2020 年成立，专门做高倍率锂电池 PACK，从电芯选配做到系统集成。浙江永康与河南平顶山两地生产，年产能 1.5GWh，一年开发十多款新品。客户在深圳、广州、泉州、宁波、杭州、上海、厦门和中国外贸中心。产品销往美国、德国、意大利、西班牙、英国、波兰、俄罗斯、土耳其等国家。欧美澳畅销产品 20 余款，销售国家 80 多个，服务外贸企业 100 多家，合作外贸公司和跨境电商公司 200 多家。也给园林工具做 OEM、ODM，是浙江 ITOP 的配套工厂。</p>
-        <p>公司有多项 PACK 组核心发明专利，覆盖 BMS 优化、模块化结构，并有独创的「三防」电池管理系统。已通过 ISO9001:2015。产品符合 IEC 62133、UN38.3、CE、RoHS 等国际认证。下一步是建成 CNAS 认可实验室，继续把智能 BMS 做深。</p>
+        <h2 data-i18n="plant.title">永康和河南，两处基地</h2>
+        <p class="sub" data-i18n="plant.p1">2020 年成立，专门做高倍率锂电池 PACK，从电芯选配做到系统集成。浙江永康与河南平顶山两地生产，年产能 1.5GWh，一年开发十多款新品。客户在深圳、广州、泉州、宁波、杭州、上海、厦门和中国外贸中心。产品销往美国、德国、意大利、西班牙、英国、波兰、俄罗斯、土耳其等国家。欧美澳畅销产品 20 余款，销售国家 80 多个，服务外贸企业 100 多家，合作外贸公司和跨境电商公司 200 多家。也给园林工具做 OEM、ODM，是浙江 ITOP 的配套工厂。</p>
+        <p data-i18n="plant.p2">公司有多项 PACK 组核心发明专利，覆盖 BMS 优化、模块化结构，并有独创的「三防」电池管理系统。已通过 ISO9001:2015。产品符合 IEC 62133、UN38.3、CE、RoHS 等国际认证。下一步是建成 CNAS 认可实验室，继续把智能 BMS 做深。</p>
         <div class="plant frame">
-          <img src="img/aerial.jpg" alt="厂区航拍，厂房、铁路线和停车场" width="1400" height="1040">
+          <img src="img/aerial.jpg" data-i18n-attr="alt:img.aerial" alt="厂区航拍，厂房、铁路线和停车场" width="1400" height="1040">
         </div>
         <div class="trio">
-          <img src="img/warehouse.jpg" alt="成品仓库，蓝色货架上码着纸箱" width="900" height="713">
-          <img src="img/line.jpg" alt="装配线旁，工人在检测电池组" width="900" height="756">
-          <img src="img/lab.jpg" alt="检测实验室，白色实验台和仪器" width="800" height="912">
+          <img src="img/warehouse.jpg" data-i18n-attr="alt:img.wh" alt="成品仓库，蓝色货架上码着纸箱" width="900" height="713">
+          <img src="img/line.jpg" data-i18n-attr="alt:img.line" alt="装配线旁，工人在检测电池组" width="900" height="756">
+          <img src="img/lab.jpg" data-i18n-attr="alt:img.lab" alt="检测实验室，白色实验台和仪器" width="800" height="912">
         </div>
       </div>
     </section>
@@ -412,10 +479,10 @@
     <section id="certs">
       <div class="wrap split top">
         <div>
-          <h2>出门前的检测</h2>
-          <p class="sub">每一款按所用场景对标更高的指标，而不是只过最低线。检测报告包括 UN38.3、材料安全数据表和海运鉴定。</p>
+          <h2 data-i18n="certs.title">出门前的检测</h2>
+          <p class="sub" data-i18n="certs.sub">每一款按所用场景对标更高的指标，而不是只过最低线。检测报告包括 UN38.3、材料安全数据表和海运鉴定。</p>
           <ul class="certs">
-            <li>ISO9001:2015 质量管理体系</li>
+            <li data-i18n="cert.iso">ISO9001:2015 质量管理体系</li>
             <li>UN38.3</li>
             <li>MSDS</li>
             <li>IEC 62133</li>
@@ -424,19 +491,19 @@
             <li>3C</li>
             <li>EU、UL、PSE</li>
             <li>BIS、WERCS</li>
-            <li>1.2 米跌落测试</li>
+            <li data-i18n="cert.drop">1.2 米跌落测试</li>
           </ul>
         </div>
         <div>
-          <h2>六年里做成的事</h2>
+          <h2 data-i18n="years.title">六年里做成的事</h2>
           <div class="years" id="years">
-            <article><b>2020</b><p>成立于浙江省永康市。</p></article>
-            <article><b>2021</b><p>全球锂电电动工具市场规模达 141 亿美元，无绳化加快。组建核心团队，吸收电芯工艺、BMS 算法和结构设计的人。聚焦 18650 电芯，多系列、多型号一起开发。</p></article>
-            <article><b>2022</b><p>推出第二代顶壳组生产工艺，标准化模组，产能上来。拿到 MSDS、UN38.3、CE、IEC62133 等报告，开始做跨境、ODM、OEM。</p></article>
-            <article><b>2023</b><p>优化第二代 BMS，多重保护，安全性再往上走。以 ODM 切入国产电动工具品牌，和多家国内外电动工具厂建立合作，产品远销海内外。</p></article>
-            <article><b>2024</b><p>21700 系列工具顶壳组，以及背包大容量灌壳组。优化产业结构，18650 与 21700 两条线一起做。</p></article>
-            <article><b>2025</b><p>通过 ISO9001。继续开新款。组建河南生产基地，年产 1GWh 锂离子顶壳组。永康、河南两地生产，双轮驱动。</p></article>
-            <article><b>往后五年</b><p>布局新一代固态电池模组，加大研发，争取专精特新小巨人，并把储能系统的二次利用做起来。</p></article>
+            <article><b>2020</b><p data-i18n="y.2020">成立于浙江省永康市。</p></article>
+            <article><b>2021</b><p data-i18n="y.2021">全球锂电电动工具市场规模达 141 亿美元，无绳化加快。组建核心团队，吸收电芯工艺、BMS 算法和结构设计的人。聚焦 18650 电芯，多系列、多型号一起开发。</p></article>
+            <article><b>2022</b><p data-i18n="y.2022">推出第二代顶壳组生产工艺，标准化模组，产能上来。拿到 MSDS、UN38.3、CE、IEC62133 等报告，开始做跨境、ODM、OEM。</p></article>
+            <article><b>2023</b><p data-i18n="y.2023">优化第二代 BMS，多重保护，安全性再往上走。以 ODM 切入国产电动工具品牌，和多家国内外电动工具厂建立合作，产品远销海内外。</p></article>
+            <article><b>2024</b><p data-i18n="y.2024">21700 系列工具顶壳组，以及背包大容量灌壳组。优化产业结构，18650 与 21700 两条线一起做。</p></article>
+            <article><b>2025</b><p data-i18n="y.2025">通过 ISO9001。继续开新款。组建河南生产基地，年产 1GWh 锂离子顶壳组。永康、河南两地生产，双轮驱动。</p></article>
+            <article><b data-i18n="y.next">往后五年</b><p data-i18n="y.nextp">布局新一代固态电池模组，加大研发，争取专精特新小巨人，并把储能系统的二次利用做起来。</p></article>
           </div>
         </div>
       </div>
@@ -444,8 +511,9 @@
   </main>
   <footer>
     <div class="wrap">
-      <p>永康市易事尔工贸有限公司 · EASILER。基地在浙江永康和河南平顶山。画册没有印公开电话和邮箱，规格以双方确认为准。</p>
+      <p data-i18n="footer">永康市易事尔工贸有限公司 · EASILER。基地在浙江永康和河南平顶山。画册没有印公开电话和邮箱，规格以双方确认为准。</p>
     </div>
   </footer>
+  <script src="i18n.js"></script>
 </body>
 </html>
