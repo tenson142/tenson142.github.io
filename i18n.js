@@ -10,8 +10,8 @@
 
   var STR = {
     zh: {
-      "meta.title": "EASILER 易事尔 · 电动工具锂电池组",
-      "meta.description": "永康市易事尔工贸有限公司，2020 年成立。做 21V 牧田接口锂电池组，年产能 1.5GWh，合作开模 3 个月出货。",
+      "meta.title": "易事尔 EASILER｜21V 牧田锂电池组",
+      "meta.description": "永康市易事尔工贸有限公司，2020 年成立于浙江永康，河南平顶山另有基地。生产 21V 牧田接口锂电池组，ABS、尼龙和包胶，年产能 1.5GWh，合作开模 3 个月出货。",
       "nav.page": "页面",
       "nav.series": "系列",
       "nav.tools": "工具",
@@ -102,8 +102,8 @@
       "footer": "永康市易事尔工贸有限公司 · EASILER。基地在浙江永康和河南平顶山。画册没有印公开电话和邮箱，规格以双方确认为准。"
     },
     en: {
-      "meta.title": "EASILER · Battery packs for power tools",
-      "meta.description": "Yongkang Yishier Industry and Trade Co., Ltd., founded in 2020. 21V Makita-interface lithium packs. 1.5 GWh a year. Tooling with a partner ships in 3 months.",
+      "meta.title": "EASILER · 21V Makita battery packs",
+      "meta.description": "Yongkang Yishier Industry and Trade Co., Ltd., founded in 2020 in Yongkang, Zhejiang, with a second plant in Pingdingshan, Henan. 21V Makita-interface lithium packs in ABS, nylon, and rubber-coated nylon. 1.5 GWh a year. Tooling with a partner ships in 3 months.",
       "nav.page": "Page",
       "nav.series": "Range",
       "nav.tools": "Tools",
@@ -237,6 +237,8 @@
     if (ogt) ogt.setAttribute("content", text(lang, "meta.title"));
     var ogd = document.querySelector('meta[property="og:description"]');
     if (ogd) ogd.setAttribute("content", text(lang, "meta.description"));
+    var ogl = document.querySelector('meta[property="og:locale"]');
+    if (ogl) ogl.setAttribute("content", lang === "en" ? "en_US" : "zh_CN");
     var current = document.querySelector("[data-lang-current]");
     if (current) current.textContent = meta.label;
     var options = document.querySelectorAll("[data-lang-id]");
