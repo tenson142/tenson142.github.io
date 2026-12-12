@@ -1,9 +1,6 @@
 # 公开仓库
 
-这个仓库是公开的（`tenson142/tenson142.github.io`，https://tensonenergy.com/ ）。千万不要把下面这些提交进去：
-
-- 访问令牌、密码、密钥、Cookie、`.env`、私钥
-- 电话、邮箱、私人姓名、身份证号，以及照片里能认出的工牌姓名
+这个仓库是公开的（`tenson142/tenson142.github.io`，https://tensonenergy.com/ ）。千万不要把访问令牌、密码、密钥、Cookie、`.env`、私钥提交进去。
 
 # 图片
 
