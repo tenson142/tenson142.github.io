@@ -24,7 +24,9 @@
 
 # 数据
 
-产品资料只写在 `app/src/data/catalog.json`。构建时把数据和默认语言写进最终 HTML，打开网页时不再请求 JSON。改样式只改 `app/src/Page.tsx` 和 `app/src/styles.css`。不要为每个产品复制一套页面。
+产品资料只写在 `app/src/data/catalog.json`，正文以压缩包里的表格为准，不从别的网站抄。构建时把数据写进最终 HTML，打开网页时不再请求 JSON。改样式只改 `app/src/Page.tsx` 和 `app/src/styles.css`。不要为每个产品复制一套页面。
+
+点「预览」打开 `/pdfview.html?f=`。预览用 PDF.js，从 cdnjs 加载，不要把这个库提交进仓库。带 `download` 的链接仍然是下载，不要拦。
 
 # 图片
 

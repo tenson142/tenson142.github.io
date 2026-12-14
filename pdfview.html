@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #525659; color: #f4f1ea; font-family: "PingFang SC", "Noto Sans SC", sans-serif; }
+    .bar {
+      position: sticky; top: 0; z-index: 2;
+      display: flex; align-items: center; gap: 8px;
+      min-height: 52px; padding: 8px 12px;
+      background: #323639;
+    }
+    .bar a, .bar button {
+      color: inherit; background: transparent; border: 0;
+      font: inherit; text-decoration: none; cursor: pointer;
+      min-height: 36px; padding: 0 10px;
+    }
+    .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pages { padding: 12px 0 32px; }
+    .page {
+      margin: 0 auto 10px;
+      background: #fff;
+      box-shadow: 0 1px 6px rgba(0,0,0,.35);
+      position: relative;
+    }
+    .page canvas { display: block; width: 100%; height: auto; }
+    .msg { max-width: 520px; margin: 40px auto; background: #f4f1ea; color: #171814; border-radius: 12px; padding: 22px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a id="back" href="/products/">返回</a>
+    <div class="name" id="name">预览</div>
+    <a id="save" href="#">下载</a>
+  </div>
+  <div class="pages" id="pages"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var file = params.get("f") || "";
+      var pages = document.getElementById("pages");
+      var save = document.getElementById("save");
+      function fail(text) {
+        pages.innerHTML = '<div class="msg">' + text + '</div>';
+      }
+      if (!file || file.charAt(0) !== "/" || file.indexOf("..") >= 0 || !/\.pdf(\?|#|$)/i.test(file)) {
+        fail("打不开这个文件。");
+        return;
+      }
+      var name = decodeURIComponent(file.split("/").pop().split("?")[0]);
+      document.title = name;
+      document.getElementById("name").textContent = name;
+      save.href = file;
+      save.setAttribute("download", name);
+      if (typeof pdfjsLib === "undefined") {
+        fail("预览组件没有加载出来。");
+        return;
+      }
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      pdfjsLib.getDocument({
+        url: file,
+        disableAutoFetch: true,
+        disableStream: true
+      }).promise.then(function (doc) {
+        var width = Math.min(960, document.documentElement.clientWidth - 24);
+        var queue = [];
+        function render(el) {
+          if (el.dataset.done === "1" || el.dataset.busy === "1") return;
+          el.dataset.busy = "1";
+          var n = Number(el.dataset.page);
+          doc.getPage(n).then(function (page) {
+            var base = page.getViewport({ scale: 1 });
+            var viewport = page.getViewport({ scale: width / base.width });
+            var canvas = document.createElement("canvas");
+            var ctx = canvas.getContext("2d");
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+            return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+              el.innerHTML = "";
+              el.appendChild(canvas);
+              el.dataset.done = "1";
+            });
+          }).catch(function () {
+            el.textContent = "这一页没有打开。";
+          });
+        }
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) render(entry.target);
+          });
+        }, { rootMargin: "600px 0px" });
+        for (var i = 1; i <= doc.numPages; i++) {
+          var el = document.createElement("div");
+          el.className = "page";
+          el.dataset.page = String(i);
+          el.style.minHeight = "120px";
+          pages.appendChild(el);
+          observer.observe(el);
+          queue.push(el);
+        }
+      }).catch(function () {
+        fail("这份 PDF 没有打开。可以点右上角下载。");
+      });
+    })();
+  </script>
+</body>
+</html>
