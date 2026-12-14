@@ -15,6 +15,8 @@ python3 -m http.server 3847 --bind 127.0.0.1
 
 线上地址：https://tensonenergy.com/
 
+电池产品页在 `/products/`。资料只改 `app/src/data/catalog.json`，然后在 `app` 里运行 `npm run build`。构建时把数据写进 HTML，打开页面时不再请求 JSON。产品路径发布后不能改，规则在 `AGENTS.md`。
+
 右上角可以切换中文和英文。选择会记在这台浏览器里，地址也可以带 `?lang=en` 或 `?lang=zh`。以后加语言，改 `site/i18n.js` 里的语言名单，并补一份同样键名的文案。
 
 搜索引擎优化的文件是 `site/robots.txt` 和 `site/sitemap.xml`。提交给百度要在 [百度搜索资源平台](https://ziyuan.baidu.com/) 验证 tensonenergy.com，再提交站点地图 `https://tensonenergy.com/sitemap.xml`。验证码要在那里生成，不能写死在页面里。
