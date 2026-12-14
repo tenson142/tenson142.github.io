@@ -42,7 +42,7 @@
 
 前端用到的 JavaScript 库走 npm，用 jsDelivr 加载，不要把库文件提交进仓库。地址写成 `https://cdn.jsdelivr.net/npm/包名@版本/文件`。PDF 预览用 `pdfjs-dist`。
 
-点「预览」打开 `/pdfview.html?f=`。带 `download` 的链接仍然是下载，不要拦。
+点「预览」打开 `/pdfview.html?f=`。带 `download` 的链接仍然是下载，不要拦。`pdfjs-dist@4.10` 画页面时传 `canvasContext`，不要传 `canvas`。
 
 # 图片
 

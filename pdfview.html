@@ -38,32 +38,35 @@
   </div>
   <div class="pages" id="pages"></div>
   <script type="module">
-    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
-    (function () {
-      var params = new URLSearchParams(location.search);
-      var file = params.get("f") || "";
-      var pages = document.getElementById("pages");
-      var save = document.getElementById("save");
-      function fail(text) {
-        pages.innerHTML = '<div class="msg">' + text + '</div>';
-      }
-      if (!file || file.charAt(0) !== "/" || file.indexOf("..") >= 0 || !/\.pdf(\?|#|$)/i.test(file)) {
-        fail("打不开这个文件。");
-        return;
-      }
+    var PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
+    var WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+    var params = new URLSearchParams(location.search);
+    var file = params.get("f") || "";
+    var pages = document.getElementById("pages");
+    var save = document.getElementById("save");
+    function fail(text) {
+      pages.innerHTML = '<div class="msg">' + text + '</div>';
+    }
+    if (!file || file.charAt(0) !== "/" || file.indexOf("..") >= 0 || !/\.pdf(\?|#|$)/i.test(file)) {
+      fail("打不开这个文件。");
+    } else {
       var name = decodeURIComponent(file.split("/").pop().split("?")[0]);
       document.title = name;
       document.getElementById("name").textContent = name;
       save.href = file;
       save.setAttribute("download", name);
-      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
-      pdfjsLib.getDocument({
-        url: file,
-        disableAutoFetch: true,
-        disableStream: true
-      }).promise.then(function (doc) {
+      pages.innerHTML = '<div class="msg">正在打开…</div>';
+      import(PDFJS).then(function (pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER;
+        return pdfjsLib.getDocument({
+          url: file,
+          disableAutoFetch: true,
+          disableStream: true
+        }).promise;
+      }).then(function (doc) {
+        pages.innerHTML = "";
         var width = Math.min(960, document.documentElement.clientWidth - 24);
-        var queue = [];
+        var ratio = window.devicePixelRatio || 1;
         function render(el) {
           if (el.dataset.done === "1" || el.dataset.busy === "1") return;
           el.dataset.busy = "1";
@@ -72,9 +75,13 @@
             var base = page.getViewport({ scale: 1 });
             var viewport = page.getViewport({ scale: width / base.width });
             var canvas = document.createElement("canvas");
-            canvas.width = Math.floor(viewport.width);
-            canvas.height = Math.floor(viewport.height);
-            return page.render({ canvas: canvas, viewport: viewport }).promise.then(function () {
+            canvas.width = Math.floor(viewport.width * ratio);
+            canvas.height = Math.floor(viewport.height * ratio);
+            canvas.style.width = Math.floor(viewport.width) + "px";
+            canvas.style.height = Math.floor(viewport.height) + "px";
+            var ctx = canvas.getContext("2d", { alpha: false });
+            var transform = ratio === 1 ? null : [ratio, 0, 0, ratio, 0, 0];
+            return page.render({ canvasContext: ctx, viewport: viewport, transform: transform }).promise.then(function () {
               el.innerHTML = "";
               el.appendChild(canvas);
               el.dataset.done = "1";
@@ -87,20 +94,19 @@
           entries.forEach(function (entry) {
             if (entry.isIntersecting) render(entry.target);
           });
-        }, { rootMargin: "600px 0px" });
+        }, { rootMargin: "800px 0px" });
         for (var i = 1; i <= doc.numPages; i++) {
           var el = document.createElement("div");
           el.className = "page";
           el.dataset.page = String(i);
-          el.style.minHeight = "120px";
+          el.style.minHeight = "160px";
           pages.appendChild(el);
           observer.observe(el);
-          queue.push(el);
         }
       }).catch(function () {
         fail("这份 PDF 没有打开。可以点右上角下载。");
       });
-    })();
+    }
   </script>
 </body>
 </html>
