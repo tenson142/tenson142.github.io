@@ -37,8 +37,8 @@
     <a id="save" href="#">下载</a>
   </div>
   <div class="pages" id="pages"></div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
-  <script>
+  <script type="module">
+    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
     (function () {
       var params = new URLSearchParams(location.search);
       var file = params.get("f") || "";
@@ -56,11 +56,7 @@
       document.getElementById("name").textContent = name;
       save.href = file;
       save.setAttribute("download", name);
-      if (typeof pdfjsLib === "undefined") {
-        fail("预览组件没有加载出来。");
-        return;
-      }
-      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
       pdfjsLib.getDocument({
         url: file,
         disableAutoFetch: true,
@@ -76,10 +72,9 @@
             var base = page.getViewport({ scale: 1 });
             var viewport = page.getViewport({ scale: width / base.width });
             var canvas = document.createElement("canvas");
-            var ctx = canvas.getContext("2d");
             canvas.width = Math.floor(viewport.width);
             canvas.height = Math.floor(viewport.height);
-            return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+            return page.render({ canvas: canvas, viewport: viewport }).promise.then(function () {
               el.innerHTML = "";
               el.appendChild(canvas);
               el.dataset.done = "1";
