@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" translate="no">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -125,6 +125,40 @@
     }
     .page canvas { display: block; width: 100%; height: auto; }
   </style>
+  <script>
+    var VIEW = {
+      zh: {
+        back: "返回",
+        download: "下载",
+        preview: "预览",
+        opening: "正在打开",
+        badFile: "打不开这个文件。",
+        badPage: "这一页没有打开。",
+        badPdf: "这份 PDF 没有打开。可以点右上角下载。"
+      },
+      en: {
+        back: "Back",
+        download: "Download",
+        preview: "Preview",
+        opening: "Opening",
+        badFile: "This file cannot be opened.",
+        badPage: "This page did not open.",
+        badPdf: "This PDF did not open. Use Download at the top right."
+      }
+    };
+    function viewerLang() {
+      var picked = new URLSearchParams(location.search).get("lang") || "";
+      try {
+        picked = picked || localStorage.getItem("easiler-lang") || localStorage.getItem("tenson-product-lang") || "";
+      } catch (e) {}
+      return String(picked).toLowerCase() === "en" ? "en" : "zh";
+    }
+    var LANG = viewerLang();
+    function vt(key) { return VIEW[LANG][key]; }
+    function openingText(pct) {
+      return pct == null ? vt("opening") : vt("opening") + " " + pct + "%";
+    }
+  </script>
 </head>
 <body>
   <header class="bar">
@@ -144,6 +178,14 @@
       <div class="ghost" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     </div>
   </main>
+  <script>
+    document.documentElement.lang = LANG === "zh" ? "zh-CN" : "en";
+    document.title = vt("preview");
+    document.querySelector("#back span").textContent = vt("back");
+    document.getElementById("save").textContent = vt("download");
+    document.getElementById("name").textContent = vt("preview");
+    document.getElementById("wait-text").textContent = openingText();
+  </script>
   <script type="module">
     var PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
     var WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
@@ -161,10 +203,10 @@
       var pct = Math.max(4, Math.min(100, Math.round(loaded / total * 100)));
       fill.className = "set";
       fill.style.width = pct + "%";
-      if (waitText) waitText.textContent = "正在打开 " + pct + "%";
+      if (waitText) waitText.textContent = openingText(pct);
     }
     if (!file || file.charAt(0) !== "/" || file.indexOf("..") >= 0 || !/\.pdf(\?|#|$)/i.test(file)) {
-      fail("打不开这个文件。");
+      fail(vt("badFile"));
     } else {
       var name = decodeURIComponent(file.split("/").pop().split("?")[0]);
       document.title = name;
@@ -204,7 +246,7 @@
               el.dataset.done = "1";
             });
           }).catch(function () {
-            el.textContent = "这一页没有打开。";
+            el.textContent = vt("badPage");
           });
         }
         var observer = new IntersectionObserver(function (entries) {
@@ -221,7 +263,7 @@
           observer.observe(el);
         }
       }).catch(function () {
-        fail("这份 PDF 没有打开。可以点右上角下载。");
+        fail(vt("badPdf"));
       });
     }
   </script>
