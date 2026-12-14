@@ -336,8 +336,22 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") closeList();
     });
-    var summary = document.querySelector(".menu summary");
-    if (summary) summary.addEventListener("click", closeList);
+    var toggle = document.querySelector(".nav-toggle");
+    var panel = document.getElementById("site-menu");
+    if (toggle && panel) {
+      toggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+        var open = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", open ? "false" : "true");
+        panel.hidden = open;
+        closeList();
+      });
+    }
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || !toggle || !panel) return;
+      toggle.setAttribute("aria-expanded", "false");
+      panel.hidden = true;
+    });
   }
 
   build();

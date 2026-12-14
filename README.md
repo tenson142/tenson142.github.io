@@ -15,7 +15,7 @@ python3 -m http.server 3847 --bind 127.0.0.1
 
 线上地址：https://tensonenergy.com/
 
-首页能看到全部产品。产品列表在 `/products/`，单个产品在 `/products/型号/`，二维码打开 `/products-scan/型号/`。资料只改 `app/src/data/catalog.json`，然后在 `app` 里运行 `npm run build`。构建时把数据写进 HTML，打开页面时不再请求 JSON。产品路径发布后不能改，规则在 `AGENTS.md`。
+首页能看到全部产品。产品列表在 `/products/`，单个产品在 `/products/型号/`，这一页上的二维码打开的就是这一页。资料只改 `app/src/data/catalog.json`，然后在 `app` 里运行 `npm run build`。构建时把数据写进 HTML，打开页面时不再请求 JSON。产品路径发布后不能改，规则在 `AGENTS.md`。
 
 右上角可以切换中文和英文。选择会记在这台浏览器里，地址也可以带 `?lang=en` 或 `?lang=zh`。以后加语言，改 `site/i18n.js` 里的语言名单，并补一份同样键名的文案。
 

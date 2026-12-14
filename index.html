@@ -94,9 +94,28 @@
       font-weight: 560;
     }
     .brand small { letter-spacing: 0.04em; color: var(--muted); font-weight: 400; }
-    .nav-links { display: flex; gap: 22px; align-items: center; }
-    .nav-links a { text-decoration: none; font-size: 0.95rem; }
-    .nav-links a:hover { color: var(--olive); }
+    .nav-links { display: none; }
+    .nav-toggle {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      display: grid;
+      gap: 5px;
+      place-content: center;
+      padding: 0;
+      cursor: pointer;
+    }
+    .nav-toggle span { display: block; width: 18px; height: 1.5px; background: var(--ink); }
+    .menu-panel { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .menu-panel[hidden] { display: none; }
+    .menu-panel a {
+      display: block;
+      padding: 16px 20px;
+      text-decoration: none;
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+    }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -285,10 +304,11 @@
       background: var(--paper);
       color: inherit;
       text-decoration: none;
-      padding: 10px;
-      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(23, 24, 20, 0.05);
     }
-    .plist img { width: 100%; height: auto; background: #fff; }
+    .plist img { width: 100%; height: 180px; object-fit: cover; object-position: center; background: #fff; border-radius: 14px; }
     .plist strong, .plist span { display: block; }
     .plist strong { margin-top: 8px; }
     .plist span { color: var(--muted); font-size: 0.9rem; }
@@ -300,8 +320,8 @@
       border-top: 1px solid var(--line);
     }
     @media (max-width: 800px) {
-      .nav-links { display: flex; }
       .plist { grid-template-columns: 1fr 1fr; }
+      .plist img { height: 140px; }
       .menu summary { list-style: none; min-height: 44px; display: grid; place-items: center; cursor: pointer; }
       .menu summary::-webkit-details-marker { display: none; }
       .nav { position: sticky; }
@@ -334,10 +354,6 @@
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="/">EASILER <small>易事尔</small></a>
-      <nav class="nav-links" data-i18n-attr="aria-label:nav.page" aria-label="页面">
-        <a href="/" data-i18n="nav.home">首页</a>
-        <a href="/products/" data-i18n="nav.products">产品列表</a>
-      </nav>
       <div class="nav-tools">
         <div class="lang" data-lang-root>
           <button type="button" class="lang-btn" aria-haspopup="listbox" aria-expanded="false" data-i18n-attr="aria-label:lang.choose" aria-label="选择语言">
@@ -346,8 +362,15 @@
           </button>
           <ul class="lang-list" role="listbox" hidden></ul>
         </div>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" data-i18n-attr="aria-label:nav.menuOpen" aria-label="打开菜单">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
+    <nav id="site-menu" class="menu-panel" hidden data-i18n-attr="aria-label:nav.page" aria-label="页面">
+      <a href="/" data-i18n="nav.home">首页</a>
+      <a href="/products/" data-i18n="nav.products">产品列表</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -559,6 +582,6 @@
       <p data-i18n="footer">永康市易事尔工贸有限公司 · EASILER。基地在浙江永康和河南平顶山。画册没有印公开电话和邮箱，规格以双方确认为准。</p>
     </div>
   </footer>
-  <script src="i18n.js?v=5"></script>
+  <script src="i18n.js?v=6"></script>
 </body>
 </html>
