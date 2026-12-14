@@ -279,6 +279,19 @@
       background: var(--ink);
       color: #f4f1ea;
     }
+    .plist { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .plist a {
+      display: block;
+      background: var(--paper);
+      color: inherit;
+      text-decoration: none;
+      padding: 10px;
+      border: 1px solid var(--line);
+    }
+    .plist img { width: 100%; height: auto; background: #fff; }
+    .plist strong, .plist span { display: block; }
+    .plist strong { margin-top: 8px; }
+    .plist span { color: var(--muted); font-size: 0.9rem; }
     .band .sub, .band p { color: #c8c6be; }
     footer {
       padding: 28px 0 48px;
@@ -287,8 +300,8 @@
       border-top: 1px solid var(--line);
     }
     @media (max-width: 800px) {
-      .nav-links { display: none; }
-      .menu { display: block; }
+      .nav-links { display: flex; }
+      .plist { grid-template-columns: 1fr 1fr; }
       .menu summary { list-style: none; min-height: 44px; display: grid; place-items: center; cursor: pointer; }
       .menu summary::-webkit-details-marker { display: none; }
       .nav { position: sticky; }
@@ -320,15 +333,10 @@
 <body>
   <header class="nav">
     <div class="nav-inner">
-      <a class="brand" href="#top">EASILER <small>易事尔</small></a>
+      <a class="brand" href="/">EASILER <small>易事尔</small></a>
       <nav class="nav-links" data-i18n-attr="aria-label:nav.page" aria-label="页面">
-        <a href="#series" data-i18n="nav.series">系列</a>
-        <a href="#tools" data-i18n="nav.tools">工具</a>
-        <a href="#plant" data-i18n="nav.plant">工厂</a>
-        <a href="#certs" data-i18n="nav.certs">认证</a>
-        <a href="/products/" data-i18n="nav.products">产品</a>
-        <a href="#years" data-i18n="nav.years">历程</a>
-        <a class="btn" href="#series" data-i18n="nav.cta">看系列规格</a>
+        <a href="/" data-i18n="nav.home">首页</a>
+        <a href="/products/" data-i18n="nav.products">产品列表</a>
       </nav>
       <div class="nav-tools">
         <div class="lang" data-lang-root>
@@ -338,17 +346,6 @@
           </button>
           <ul class="lang-list" role="listbox" hidden></ul>
         </div>
-        <details class="menu">
-          <summary data-i18n="nav.menu" data-i18n-attr="aria-label:nav.menuOpen" aria-label="打开菜单">菜单</summary>
-          <div class="menu-panel">
-            <a href="#series" data-i18n="nav.series">系列</a>
-            <a href="#tools" data-i18n="nav.tools">工具</a>
-            <a href="#plant" data-i18n="nav.plant">工厂</a>
-            <a href="#certs" data-i18n="nav.certs">认证</a>
-            <a href="/products/" data-i18n="nav.products">产品</a>
-            <a href="#years" data-i18n="nav.years">历程</a>
-          </div>
-        </details>
       </div>
     </div>
   </header>
@@ -378,6 +375,23 @@
         </div>
       </div>
     </div>
+
+    <section id="products">
+      <div class="wrap">
+        <h2 data-i18n="home.products">全部产品</h2>
+        <p class="sub" data-i18n="home.productsLead">八个型号都在这里。点开看规格和报告，页面里有二维码。</p>
+        <div class="plist">
+          <a href="/products/tc-0512/"><img src="/products/tc-0512/photo.webp" width="864" height="648" alt="TC-0512"><strong>TC-0512</strong><span>18.5V–21V · 1200mAh / 22.2Wh</span></a>
+          <a href="/products/tc-0513/"><img src="/products/tc-0513/photo.webp" width="864" height="548" alt="TC-0513"><strong>TC-0513</strong><span>18.5V–21V · 1300mAh / 24.05Wh</span></a>
+          <a href="/products/tc-0515/"><img src="/products/tc-0515/photo.webp" width="864" height="485" alt="TC-0515"><strong>TC-0515</strong><span>18.5V–21V · 1500mAh / 27.75Wh</span></a>
+          <a href="/products/tc-0520/"><img src="/products/tc-0520/photo.webp" width="864" height="542" alt="TC-0520"><strong>TC-0520</strong><span>18.5V–21V · 2000mAh / 37Wh</span></a>
+          <a href="/products/tc-1012/"><img src="/products/tc-1012/photo.webp" width="864" height="648" alt="TC-1012"><strong>TC-1012</strong><span>18.5V–21V · 2400mAh / 44.4Wh</span></a>
+          <a href="/products/tc-1013/"><img src="/products/tc-1013/photo.webp" width="864" height="548" alt="TC-1013"><strong>TC-1013</strong><span>18.5V–21V · 2600mAh / 48.1Wh</span></a>
+          <a href="/products/tc-1015/"><img src="/products/tc-1015/photo.webp" width="864" height="485" alt="TC-1015"><strong>TC-1015</strong><span>18.5V–21V · 3000mAh / 55.5Wh</span></a>
+          <a href="/products/tc-1020/"><img src="/products/tc-1020/photo.webp" width="864" height="542" alt="TC-1020"><strong>TC-1020</strong><span>18.5V–21V · 4000mAh / 74Wh</span></a>
+        </div>
+      </div>
+    </section>
 
     <section id="series">
       <div class="wrap">
@@ -545,6 +559,6 @@
       <p data-i18n="footer">永康市易事尔工贸有限公司 · EASILER。基地在浙江永康和河南平顶山。画册没有印公开电话和邮箱，规格以双方确认为准。</p>
     </div>
   </footer>
-  <script src="i18n.js?v=4"></script>
+  <script src="i18n.js?v=5"></script>
 </body>
 </html>
