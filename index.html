@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" translate="no">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -95,11 +95,16 @@
     }
     .brand small { letter-spacing: 0.04em; color: var(--muted); font-weight: 400; }
     .nav-links { display: none; }
-    .nav-toggle {
-      width: 44px;
+    .menu-wrap, .lang { position: relative; }
+    .nav-toggle, .lang-btn {
       height: 44px;
       border: 1px solid var(--line);
       background: var(--paper);
+      border-radius: 8px;
+      color: var(--ink);
+    }
+    .nav-toggle {
+      width: 44px;
       display: grid;
       gap: 5px;
       place-content: center;
@@ -107,14 +112,39 @@
       cursor: pointer;
     }
     .nav-toggle span { display: block; width: 18px; height: 1.5px; background: var(--ink); }
-    .menu-panel { background: var(--paper); border-bottom: 1px solid var(--line); }
-    .menu-panel[hidden] { display: none; }
-    .menu-panel a {
-      display: block;
-      padding: 16px 20px;
-      text-decoration: none;
+    .pop {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 30;
+      min-width: 220px;
+      margin: 0;
+      padding: 6px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(23, 24, 20, 0.12);
+    }
+    .menu-panel[hidden] { display: none !important; }
+    .menu-panel a, .lang-list button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
       color: var(--ink);
-      border-top: 1px solid var(--line);
+      font: inherit;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .menu-panel a:hover, .lang-list button:hover, .lang-list button[aria-selected="true"] {
+      background: #e7eadc;
+      color: var(--olive);
     }
     .btn {
       display: inline-flex;
@@ -129,60 +159,32 @@
     }
     .btn:hover { background: #3d4a26; }
     .nav-tools { display: flex; align-items: center; gap: 8px; }
-    .lang { position: relative; }
     .lang-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      min-width: 7.4rem;
-      min-height: 36px;
+      gap: 8px;
+      max-width: 46vw;
       padding: 0 12px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--ink);
       font: inherit;
-      font-size: 0.88rem;
-      letter-spacing: 0.02em;
+      font-size: 0.95rem;
       cursor: pointer;
     }
     .lang-btn:hover { border-color: var(--olive); color: var(--olive); }
+    .lang-flag {
+      flex: none;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      font-size: 18px;
+      line-height: 1;
+    }
     .lang-chevron { width: 10px; height: 10px; flex: none; }
     .lang-btn[aria-expanded="true"] .lang-chevron { transform: rotate(180deg); }
     .lang-list {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 6px);
-      z-index: 30;
-      min-width: 11.5rem;
+      width: min(240px, calc(100vw - 32px));
       max-height: min(70vh, 360px);
-      margin: 0;
-      padding: 6px;
       list-style: none;
       overflow: auto;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      box-shadow: 0 16px 40px rgba(23, 24, 20, 0.1);
     }
-    .lang-list button {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 40px;
-      padding: 0 10px;
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      font-size: 0.95rem;
-      text-align: left;
-      cursor: pointer;
-    }
-    .lang-list button:hover { background: var(--bg); }
-    .lang-list button[aria-selected="true"] { color: var(--olive); }
-    .lang-code { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.08em; }
+    .lang-list[hidden] { display: none !important; }
     .menu { display: none; }
     html[lang="en"] .years article { grid-template-columns: 9rem 1fr; }
     .hero { padding: 48px 0 28px; }
@@ -308,7 +310,7 @@
       border-radius: 20px;
       box-shadow: 0 8px 24px rgba(23, 24, 20, 0.05);
     }
-    .plist img { width: 100%; height: 180px; object-fit: cover; object-position: center; background: #fff; border-radius: 14px; }
+    .plist img { width: 100%; height: auto; object-fit: contain; background: #fff; border-radius: 14px; }
     .plist strong, .plist span { display: block; }
     .plist strong { margin-top: 8px; }
     .plist span { color: var(--muted); font-size: 0.9rem; }
@@ -321,7 +323,6 @@
     }
     @media (max-width: 800px) {
       .plist { grid-template-columns: 1fr 1fr; }
-      .plist img { height: 140px; }
       .menu summary { list-style: none; min-height: 44px; display: grid; place-items: center; cursor: pointer; }
       .menu summary::-webkit-details-marker { display: none; }
       .nav { position: sticky; }
@@ -357,20 +358,23 @@
       <div class="nav-tools">
         <div class="lang" data-lang-root>
           <button type="button" class="lang-btn" aria-haspopup="listbox" aria-expanded="false" data-i18n-attr="aria-label:lang.choose" aria-label="选择语言">
+            <span class="lang-flag" data-lang-flag aria-hidden="true">🇨🇳</span>
             <span data-lang-current>中文</span>
             <svg class="lang-chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 L5 7 L8.5 3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
           </button>
-          <ul class="lang-list" role="listbox" hidden></ul>
+          <ul class="lang-list pop" role="listbox" hidden></ul>
         </div>
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" data-i18n-attr="aria-label:nav.menuOpen" aria-label="打开菜单">
-          <span></span><span></span><span></span>
-        </button>
+        <div class="menu-wrap">
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" data-i18n-attr="aria-label:nav.menuOpen" aria-label="打开菜单">
+            <span></span><span></span><span></span>
+          </button>
+          <nav id="site-menu" class="menu-panel pop" hidden data-i18n-attr="aria-label:nav.page" aria-label="页面">
+            <a href="/" data-i18n="nav.home">首页</a>
+            <a href="/products/" data-i18n="nav.products">产品列表</a>
+          </nav>
+        </div>
       </div>
     </div>
-    <nav id="site-menu" class="menu-panel" hidden data-i18n-attr="aria-label:nav.page" aria-label="页面">
-      <a href="/" data-i18n="nav.home">首页</a>
-      <a href="/products/" data-i18n="nav.products">产品列表</a>
-    </nav>
   </header>
 
   <main id="top">
@@ -582,6 +586,6 @@
       <p data-i18n="footer">永康市易事尔工贸有限公司 · EASILER。基地在浙江永康和河南平顶山。画册没有印公开电话和邮箱，规格以双方确认为准。</p>
     </div>
   </footer>
-  <script src="i18n.js?v=6"></script>
+  <script src="i18n.js?v=7"></script>
 </body>
 </html>

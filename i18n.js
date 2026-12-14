@@ -4,8 +4,8 @@
    Missing keys fall back to Chinese. */
 (function () {
   var LANGUAGES = [
-    { id: "zh", htmlLang: "zh-CN", label: "中文", code: "ZH" },
-    { id: "en", htmlLang: "en", label: "English", code: "EN" }
+    { id: "zh", htmlLang: "zh-CN", label: "中文", flag: "🇨🇳", code: "ZH" },
+    { id: "en", htmlLang: "en", label: "English", flag: "🇬🇧", code: "EN" }
   ];
 
   var STR = {
@@ -23,6 +23,7 @@
       "nav.cta": "看系列规格",
       "nav.menu": "菜单",
       "nav.menuOpen": "打开菜单",
+      "nav.menuClose": "关闭菜单",
       "lang.choose": "选择语言",
       "hero.kicker": "永康 · 2020 年起",
       "hero.l1": "电动工具",
@@ -119,6 +120,7 @@
       "nav.cta": "See the range",
       "nav.menu": "Menu",
       "nav.menuOpen": "Open menu",
+      "nav.menuClose": "Close menu",
       "lang.choose": "Language",
       "hero.kicker": "Yongkang · since 2020",
       "hero.l1": "Power-tool",
@@ -249,6 +251,8 @@
     if (ogl) ogl.setAttribute("content", lang === "en" ? "en_US" : "zh_CN");
     var current = document.querySelector("[data-lang-current]");
     if (current) current.textContent = meta.label;
+    var flag = document.querySelector("[data-lang-flag]");
+    if (flag) flag.textContent = meta.flag;
     var options = document.querySelectorAll("[data-lang-id]");
     for (var n = 0; n < options.length; n++) {
       var on = options[n].getAttribute("data-lang-id") === lang;
@@ -277,6 +281,16 @@
     return "zh";
   }
 
+  function closeMenu() {
+    var toggle = document.querySelector(".nav-toggle");
+    var panel = document.getElementById("site-menu");
+    if (!toggle || !panel) return;
+    toggle.setAttribute("aria-expanded", "false");
+    panel.hidden = true;
+    var lang = document.documentElement.getAttribute("data-lang") || "zh";
+    toggle.setAttribute("aria-label", text(lang, "nav.menuOpen"));
+  }
+
   function closeList() {
     var btn = document.querySelector(".lang-btn");
     var list = document.querySelector(".lang-list");
@@ -289,8 +303,7 @@
     var btn = document.querySelector(".lang-btn");
     var list = document.querySelector(".lang-list");
     if (!btn || !list) return;
-    var menu = document.querySelector(".menu");
-    if (menu) menu.removeAttribute("open");
+    closeMenu();
     btn.setAttribute("aria-expanded", "true");
     list.hidden = false;
   }
@@ -306,9 +319,15 @@
       button.type = "button";
       button.setAttribute("role", "option");
       button.setAttribute("data-lang-id", lang.id);
-      button.innerHTML = '<span class="lang-name"></span><span class="lang-code"></span>';
-      button.querySelector(".lang-name").textContent = lang.label;
-      button.querySelector(".lang-code").textContent = lang.code;
+      var flag = document.createElement("span");
+      flag.className = "lang-flag";
+      flag.setAttribute("aria-hidden", "true");
+      flag.textContent = lang.flag;
+      var name = document.createElement("span");
+      name.className = "lang-name";
+      name.textContent = lang.label;
+      button.appendChild(flag);
+      button.appendChild(name);
       button.addEventListener("click", function (id) {
         return function () {
           apply(id);
@@ -332,9 +351,17 @@
     document.addEventListener("click", function (event) {
       var root = document.querySelector("[data-lang-root]");
       if (root && !root.contains(event.target)) closeList();
+      var toggle = document.querySelector(".nav-toggle");
+      var panel = document.getElementById("site-menu");
+      if (!toggle || !panel) return;
+      if (toggle.contains(event.target) || panel.contains(event.target)) return;
+      closeMenu();
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeList();
+      if (event.key === "Escape") {
+        closeList();
+        closeMenu();
+      }
     });
     var toggle = document.querySelector(".nav-toggle");
     var panel = document.getElementById("site-menu");
@@ -342,16 +369,16 @@
       toggle.addEventListener("click", function (event) {
         event.stopPropagation();
         var open = toggle.getAttribute("aria-expanded") === "true";
-        toggle.setAttribute("aria-expanded", open ? "false" : "true");
-        panel.hidden = open;
-        closeList();
+        var lang = document.documentElement.getAttribute("data-lang") || "zh";
+        if (open) closeMenu();
+        else {
+          closeList();
+          toggle.setAttribute("aria-expanded", "true");
+          panel.hidden = false;
+          toggle.setAttribute("aria-label", text(lang, "nav.menuClose"));
+        }
       });
     }
-    document.addEventListener("keydown", function (event) {
-      if (event.key !== "Escape" || !toggle || !panel) return;
-      toggle.setAttribute("aria-expanded", "false");
-      panel.hidden = true;
-    });
   }
 
   build();
