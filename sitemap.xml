@@ -2,25 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tensonenergy.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tensonenergy.com/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tensonenergy.com/?lang=en"/>
   </url>
   <url>
     <loc>https://tensonenergy.com/?lang=zh</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://tensonenergy.com/?lang=en</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
-  <url><loc>https://tensonenergy.com/products/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://tensonenergy.com/products/tc-0512/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://tensonenergy.com/products/tc-0513/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://tensonenergy.com/products/tc-0515/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://tensonenergy.com/products/tc-0520/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://tensonenergy.com/products/tc-1012/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://tensonenergy.com/products/tc-1013/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://tensonenergy.com/products/tc-1015/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://tensonenergy.com/products/tc-1020/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://tensonenergy.com/products/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tensonenergy.com/products/tc-0315/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tensonenergy.com/products/tc-0415/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tensonenergy.com/products/tc-0512/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tensonenergy.com/products/tc-0513/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tensonenergy.com/products/tc-0515/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tensonenergy.com/products/tc-0520/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tensonenergy.com/products/tc-1012/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tensonenergy.com/products/tc-1013/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tensonenergy.com/products/tc-1015/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tensonenergy.com/products/tc-1020/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tensonenergy.com/products/tc-1515/</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>
